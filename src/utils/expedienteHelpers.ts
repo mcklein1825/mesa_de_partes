@@ -266,7 +266,7 @@ export const exportReportToCSV = (expedientes: Expediente[]) => {
 export const readFileAsDataUrl = (file: File): Promise<string> =>
   new Promise((resolve, reject) => {
     const reader = new FileReader()
-    reader.onload = () => typeof reader.result === 'string' ? resolve(reader.result) : reject(new Error('No se pudo leer el archivo.'))
+    reader.onload = (evento) => { const dato = (evento && evento.target && evento.target.result) || reader.result; if (typeof dato === 'string') resolve(dato); else reject(new Error('No se pudo leer el archivo.')) }
     reader.onerror = () => reject(reader.error || new Error('No se pudo leer el archivo.'))
     leerArchivoOptimizado(reader, file)
   })

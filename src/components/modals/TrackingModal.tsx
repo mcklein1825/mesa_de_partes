@@ -92,7 +92,7 @@ function FilaDocumento({
         <strong>{titulo}</strong>
         {lineas.filter(Boolean).map((linea, indice) => <small key={indice}>{linea}</small>)}
       </div>
-      {archivoData ? (
+      {archivo && archivo !== 'Sin adjunto' ? (
         <MemoDocumentLink tabla={tablaDe(nombreDocumento)} id={id} archivo={archivo} documento={nombreDocumento}>
           {archivo || 'Abrir documento'}
         </MemoDocumentLink>

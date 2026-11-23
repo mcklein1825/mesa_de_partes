@@ -27,34 +27,38 @@ export default function MemoDocumentLink({
 
   const abrirArchivo = async () => {
     if (cargando) return
+
+    const nuevaVentana = window.open('', '_blank')
+    if (!nuevaVentana) {
+      toast('El navegador bloqueó la ventana emergente. Permita las ventanas emergentes para este sitio.', 'warning')
+      return
+    }
+
     let dataUrl = archivoData
     let tipoDeTabla = ''
+    setCargando(true)
 
-    if (!dataUrl && tabla && id) {
-      setCargando(true)
-      try {
+    try {
+      if (!dataUrl && tabla && id) {
         const { data, error } = await supabase
           .from(tabla)
           .select('archivo_data, archivo_tipo, archivo')
           .eq('id', id)
           .single()
         if (error || !data?.archivo_data) {
-          toast('Este documento no tiene archivo almacenado.', 'error')
+          nuevaVentana.close()
+          toast(error ? 'No se pudo cargar el archivo.' : 'Este documento no tiene archivo almacenado.', 'error')
           return
         }
         dataUrl = data.archivo_data
         tipoDeTabla = data.archivo_tipo || ''
-      } catch {
-        toast('No se pudo cargar el archivo.', 'error')
-        return
-      } finally {
-        setCargando(false)
       }
-    }
 
-    if (!dataUrl) return
-    setCargando(true)
-    try {
+      if (!dataUrl) {
+        nuevaVentana.close()
+        return
+      }
+
       const partes = dataUrl.split(',')
       if (partes.length !== 2) throw new Error('formato invalido')
       const mimeMatch = partes[0].match(/data:(.*?);base64/)
@@ -70,14 +74,10 @@ export default function MemoDocumentLink({
       }
       const blob = new Blob(byteArrays, { type: mimeType })
       const url = URL.createObjectURL(blob)
-      const ventana = window.open(url, '_blank')
-      if (!ventana) {
-        URL.revokeObjectURL(url)
-        toast('El navegador bloqueó la ventana emergente. Permita las ventanas emergentes para este sitio.', 'warning')
-        return
-      }
+      nuevaVentana.location.href = url
       setTimeout(() => URL.revokeObjectURL(url), 60000)
     } catch {
+      nuevaVentana.close()
       toast(`No se pudo abrir el archivo del ${documento}.`, 'error')
     } finally {
       setCargando(false)

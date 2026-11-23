@@ -1,3 +1,4 @@
+import MemoDocumentLink from '../common/MemoDocumentLink'
 import type { Memo } from '../../types'
 import { formatNroExp } from '../../utils/expedienteHelpers'
 import { formatDocumentNumber } from '../../utils/documentHelpers'
@@ -41,10 +42,12 @@ export default function MemoDetailsModal({
         <div>
           <strong>Archivo</strong>
           <p>{memo.archivo || 'Sin archivo'}</p>
-          {memo.archivoData && (
-            <button className="tracking-button" onClick={() => window.open(memo.archivoData, '_blank', 'noopener,noreferrer')}>
-              <ExternalLink size={16} aria-hidden="true" /> Abrir archivo
-            </button>
+          {memo.archivo && memo.archivo !== 'Sin adjunto' && (
+            <MemoDocumentLink tabla="memos" id={String(memo.id)} archivo={memo.archivo}>
+              <>
+                <ExternalLink size={16} aria-hidden="true" /> Abrir archivo
+              </>
+            </MemoDocumentLink>
           )}
         </div>
       </div>

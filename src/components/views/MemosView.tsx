@@ -1017,14 +1017,14 @@ if (showMemoForm && expediente) {
   const documentoExpediente =
     documentosExpedientes[String(memo.expedienteId)]
 
-  if (!documentoExpediente?.archivoData) {
+  if (!documentoExpediente?.archivo) {
     return null
   }
 
   return (
     <div style={{ marginTop: '4px' }}>
       <MemoDocumentLink
-        archivoData={documentoExpediente.archivoData}
+        tabla="mesa_partes_2026" id={String(memo.expedienteId)}
         archivo={documentoExpediente.archivo}
       >
         {documentoExpediente.archivo}
