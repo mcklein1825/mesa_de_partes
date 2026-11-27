@@ -35,7 +35,7 @@
 
 // Tipos y Constantes
   import { User, View, Expediente, Memo, Oficio, Proveido, Status } from './types'
-  import { ROLE_PERMISSIONS, areas, getAreaCopia, getAreaDestinoOptions, getAreaResponsable, useAreasCatalog } from './constants'
+  import { PERMISOS_AREA_UNICA, areas, getAreaCopia, getAreaDestinoOptions, getAreaResponsable, useAreasCatalog } from './constants'
   import { resetAreasCatalog } from './constants/areasCatalog'
   import { cargarCatalogoAreas } from './services/areasResponsablesService'
 
@@ -298,7 +298,7 @@
       }
     }, [sidebarOpen])
 
-    const userPermissions = currentUser ? ROLE_PERMISSIONS[currentUser.rol] : null
+    const userPermissions = currentUser ? PERMISOS_AREA_UNICA : null
     const canRegister = userPermissions?.puedeRegistrar === true
     const canDerive = userPermissions?.puedeDerivar === true
     const canAttend = userPermissions?.puedeAtender === true
@@ -307,33 +307,7 @@
     const canSeeReports = userPermissions?.puedeVerReportes === true
     const canManageAreas = canEdit
 
-    const visibleExpedientes = useMemo(() => {
-      if (userPermissions?.puedeVerTodos !== false) return expedientes
-
-      const areaActual = currentUser?.area
-        ?.normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .trim()
-        .toLowerCase()
-
-      if (!areaActual) return []
-
-      return expedientes.filter(item => {
-        const areasDelExpediente = [
-          getAreaDestino(item),
-          item.area,
-          item.entregadoA
-        ]
-
-        return areasDelExpediente.some(area =>
-          String(area || '')
-            .normalize('NFD')
-            .replace(/[\u0300-\u036f]/g, '')
-            .trim()
-            .toLowerCase() === areaActual
-        )
-      })
-    }, [currentUser?.area, expedientes, userPermissions?.puedeVerTodos])
+    const visibleExpedientes = useMemo(() => expedientes, [expedientes])
 
     const visibleExpedienteIds = useMemo(
       () => new Set(visibleExpedientes.map(item => String(item.id))),

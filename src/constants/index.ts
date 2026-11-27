@@ -1,5 +1,15 @@
 import { Role, Status } from '../types'
 
+/** Modelo de area unica (Direccion General): todo perfil activo tiene permisos plenos. */
+export const PERMISOS_AREA_UNICA = {
+  puedeRegistrar: true,
+  puedeDerivar: true,
+  puedeAtender: true,
+  puedeArchivar: true,
+  puedeEditar: true,
+  puedeVerReportes: true,
+  puedeVerTodos: true
+}
 export const ROLE_PERMISSIONS: Record<Role, {
   puedeRegistrar: boolean
   puedeDerivar: boolean
