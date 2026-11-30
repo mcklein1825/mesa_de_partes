@@ -1,0 +1,35 @@
+﻿export interface ExpedienteRow {
+  id: number | null
+  nro_exp: string | null
+  fecha_ingreso: string | null
+  remitente_nombre: string | null
+  asunto: string | null
+  contenido: string | null
+  area: string | null
+  area_destino: string | null
+  estado: string | null
+  plazo: string | null
+  prioridad: string | null
+  archivo: string | null
+  archivo_tipo: string | null
+  archivo_tamano: number | null
+  documentos: string | null
+  modalidad_recepcion: string | null
+  entregado_a: string | null
+  canal_recepcion: string | null
+  folios: number | null
+  anexos: number | null
+  direccion: string | null
+  correo: string | null
+  celular: string | null
+  representante: string | null
+  cargo_representante: string | null
+  usuario_registro: string | null
+  fecha_hora_recepcion: string | null
+  constancia_recepcion: string | null
+  es_duplicado: boolean | null
+  fecha_sin_respuesta: string | null
+  duplicado_de_id: number | null
+  historial: unknown[] | null
+  requiere_gestion: boolean | null
+}

@@ -1,4 +1,4 @@
-import { getStatusConfig } from './statusConfig'
+import { getStatusConfig } from '../../constants/statusConfig'
 
 export default function StatusBadge({ status }: { status: string }) {
   const { className, icon: Icon } = getStatusConfig(status)

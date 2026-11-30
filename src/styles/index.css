@@ -1,0 +1,10 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Source+Serif+4:wght@600;700&display=swap');
+@import "./base.css";
+@import "./memos.css";
+@import "./memo-forms.css";
+@import "./tables.css";
+@import "./login.css";
+@import "./reports.css";
+@import "./oficios.css";
+@import "./theme-sistema.css";
+@import "./tracking.css";

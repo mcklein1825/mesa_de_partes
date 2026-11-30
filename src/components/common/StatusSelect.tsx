@@ -1,5 +1,5 @@
 import { ChevronDown } from 'lucide-react'
-import { getStatusConfig } from './statusConfig'
+import { getStatusConfig } from '../../constants/statusConfig'
 
 export type StatusOption = {
   value: string

@@ -301,7 +301,7 @@ export default function OficiosView({
                 <th scope="col">ÁREA DESTINO</th>
                 <th scope="col">REALIZADO POR</th>
                 <th scope="col">RESPONSABLE</th>
-                <th scope="col">ADJUNTO</th>
+                <th scope="col">DOCUMENTO</th>
 
                 <th scope="col">ACCIONES</th>
               </tr>

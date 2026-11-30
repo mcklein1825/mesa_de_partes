@@ -5,7 +5,7 @@
  *   Coral   #f45b4f  acento (contadores del menú, ítem activo)
  *   Tinta   #20233c  texto  ·  Gris #777b91  texto secundario  ·  Línea #e8e9f0
  *
- * Este archivo se carga AL FINAL de styles.css y solo redefine colores: no cambia tamaños,
+ * Este archivo se carga AL FINAL de index.css y solo redefine colores: no cambia tamaños,
  * espacios ni estructura. Para volver al aspecto anterior basta quitar su línea @import.
  * Los colores de estado (Pendiente, Atendido, Archivado, Sin respuesta, Enviado, etc.) no se tocan.
  */
