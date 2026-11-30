@@ -181,7 +181,7 @@ export default function JefaturasView({ canEdit, notify }: Props) {
           <div className="empty-state">
             <b>La lista de jefaturas todavía no está disponible para editar.</b>
             <br />
-            Ejecute el archivo <code>supabase/patches/20261112_areas_responsables.sql</code> en
+            Ejecute el archivo <code>supabase/migrations/20261112_areas_responsables.sql</code> en
             el SQL Editor de Supabase y vuelva a cargar esta página. Mientras tanto, la aplicación
             usa los nombres anteriores.
           </div>

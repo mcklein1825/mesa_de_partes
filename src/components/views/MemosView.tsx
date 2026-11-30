@@ -990,6 +990,7 @@ if (showMemoForm && expediente) {
                 <th scope="col">REALIZADO POR</th>
                 <th scope="col">RESPONSABLE</th>
                 <th scope="col">ESTADO</th>
+                <th scope="col">DOCUMENTO</th>
                 <th scope="col">ACCIONES</th>
               </tr>
             </thead>
@@ -1053,16 +1054,7 @@ if (showMemoForm && expediente) {
           {memo.asunto || '—'}
         </div>
 
-        {memo.archivo && (
-          <div style={{ marginTop: '6px' }}>
-            <MemoDocumentLink
-              tabla="memos" id={memo.id}
-              archivo={memo.archivo}
-            >
-              {memo.archivo}
-            </MemoDocumentLink>
-          </div>
-        )}
+        
       </td>
       {/* ÁREA DESTINO */}
       <td data-label="ÁREA DESTINO">
@@ -1135,6 +1127,18 @@ if (showMemoForm && expediente) {
 </td>
 
       {/* MÁS DATOS */}
+            <td className="col-documento" data-label="DOCUMENTO">
+        {memo.archivo ? (
+          <MemoDocumentLink
+            tabla="memos" id={memo.id}
+            archivo={memo.archivo}
+          >
+            {memo.archivo}
+          </MemoDocumentLink>
+        ) : (
+          <span className="muted">Sin documento</span>
+        )}
+      </td>
       <td className="col-acciones" data-label="ACCIONES">
         <div className="table-actions">
           <IconAction label="Ver más datos" icon={Eye} onClick={() => setSelectedMemo(memo)} />

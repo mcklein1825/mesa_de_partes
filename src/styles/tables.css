@@ -464,7 +464,7 @@
 @media (min-width: 701px) {
   .list-panel .table-wrap > table.oficios-table { min-width: 1460px; }
   .list-panel .table-wrap > table.proveidos-table { min-width: 1350px; }
-  .list-panel .table-wrap > table.memos-table { min-width: 1300px; }
+  .list-panel .table-wrap > table.memos-table { min-width: 1450px; }
   .list-panel .table-wrap > table.memorandos-multiples-table { min-width: 1300px; }
 }
 
@@ -1045,3 +1045,12 @@
 .status-select .status-select-native:disabled { cursor: not-allowed; }
 .status-select.is-disabled { cursor: default; }
 .status-select:focus-within { outline: 2px solid var(--sys-indigo-link); outline-offset: 2px; }
+
+/* Columna DOCUMENTO separada del asunto (memos) */
+.col-documento {
+  max-width: 200px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12px;
+}

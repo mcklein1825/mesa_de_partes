@@ -1,4 +1,4 @@
-﻿# Dependencies
+# Dependencies
 node_modules/
 
 # Build
@@ -22,4 +22,9 @@ mesa-dist.zip
 
 scripts-code-splitting.mjs
 scripts-manual-chunks.mjs
+
+
+# Archivos de diagnostico local
+diagnostico.txt
+*.dump
 

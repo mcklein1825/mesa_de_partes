@@ -4,7 +4,7 @@
  * Son solo el respaldo: la fuente de verdad es la tabla `areas_responsables` de Supabase,
  * que se edita desde la pantalla "Jefaturas". Estos datos se usan únicamente si esa tabla
  * todavía no existe o no se pudo leer, y como valores iniciales del parche SQL
- * `supabase/patches/20261112_areas_responsables.sql`.
+ * `supabase/migrations/20261112_areas_responsables.sql`.
  */
 
 export const DEFAULT_AREA_RESPONSABLES: Record<string, string> = {
